@@ -1,0 +1,1181 @@
+/*
+================================================================================
+  Google I/O Futuristic Cosmic Dark UI Stylesheet
+  Theme: Deep Space, Gemini Gradients, Glassmorphism, and Interactive Glows
+================================================================================
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* --- Colors & HSL Values --- */
+  --space-black-hsl: 224 25% 4%;
+  --cosmic-void-hsl: 224 35% 6%;
+  --deep-space-hsl: 224 30% 10%;
+  
+  --space-black: hsl(var(--space-black-hsl));
+  --cosmic-void: hsl(var(--cosmic-void-hsl));
+  --deep-space: hsl(var(--deep-space-hsl));
+  
+  /* Gemini Brand Colors */
+  --gemini-blue-hsl: 217 100% 61%;
+  --gemini-purple-hsl: 270 95% 66%;
+  --gemini-pink-hsl: 325 95% 64%;
+  
+  --gemini-blue: hsl(var(--gemini-blue-hsl));
+  --gemini-purple: hsl(var(--gemini-purple-hsl));
+  --gemini-pink: hsl(var(--gemini-pink-hsl));
+  
+  /* Glow Colors (Semi-Transparent) */
+  --glow-blue: hsla(var(--gemini-blue-hsl) / 0.35);
+  --glow-purple: hsla(var(--gemini-purple-hsl) / 0.35);
+  --glow-pink: hsla(var(--gemini-pink-hsl) / 0.35);
+  
+  /* Text Colors */
+  --text-primary: hsl(0 0% 100%);
+  --text-secondary: hsl(220 15% 80%);
+  --text-muted: hsl(220 10% 55%);
+  --text-gradient: linear-gradient(135deg, #fff 30%, var(--text-secondary));
+
+  /* Glassmorphism Settings */
+  --glass-bg: rgba(10, 14, 26, 0.45);
+  --glass-bg-hover: rgba(18, 24, 45, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-border-hover: rgba(255, 255, 255, 0.15);
+  --glass-blur: 16px;
+
+  /* Gradients */
+  --gradient-gemini: linear-gradient(135deg, var(--gemini-blue) 0%, var(--gemini-purple) 50%, var(--gemini-pink) 100%);
+  --gradient-cosmic-glow: radial-gradient(circle at 50% 50%, hsla(270, 70%, 15%, 0.4) 0%, transparent 70%);
+  --gradient-card-border: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.3));
+
+  /* Layout / Sizing */
+  --container-width: 1280px;
+  --header-height: 80px;
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+  --border-radius-xl: 32px;
+
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ================================================================================
+  1. Base Resets & Global Styles
+================================================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 20px);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background-color: var(--space-black);
+  background-image: 
+    radial-gradient(at 50% 0%, hsla(var(--gemini-blue-hsl) / 0.12) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, hsla(var(--gemini-purple-hsl) / 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 50%, hsla(var(--gemini-pink-hsl) / 0.06) 0px, transparent 50%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Background Cosmic Ambient Elements */
+.cosmic-nebula-left {
+  position: fixed;
+  top: 20%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, hsla(var(--gemini-purple-hsl) / 0.15) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(80px);
+  animation: cosmic-drift 25s infinite alternate ease-in-out;
+}
+
+.cosmic-nebula-right {
+  position: fixed;
+  bottom: 10%;
+  right: -10%;
+  width: 45vw;
+  height: 45vw;
+  background: radial-gradient(circle, hsla(var(--gemini-blue-hsl) / 0.12) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(100px);
+  animation: cosmic-drift 30s infinite alternate-reverse ease-in-out;
+}
+
+.starfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 80px 240px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 90px 120px, #999, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 150px 10px, #eee, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 300px 300px;
+  opacity: 0.18;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* ================================================================================
+  2. Custom Scrollbar
+================================================================================ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--space-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gemini-blue), var(--gemini-purple), var(--gemini-pink));
+  border: 2px solid var(--space-black);
+  border-radius: var(--border-radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.2);
+}
+
+/* ================================================================================
+  3. Typography & Headings
+================================================================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+/* Responsive typography clamp values */
+h1 {
+  font-size: clamp(2.5rem, 5vw + 1rem, 5.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.5vw + 0.8rem, 3.5rem);
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 2vw + 0.5rem, 2.25rem);
+}
+
+p {
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 0.25vw + 0.95rem, 1.15rem);
+  font-weight: 400;
+}
+
+/* Text Gradient Utilities */
+.text-gradient-gemini {
+  background: var(--gradient-gemini-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #c084fc, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-pink {
+  background: linear-gradient(135deg, #f472b6, #db2777);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================================================================================
+  4. Header & Navigation (Futuristic sticky blur menu)
+================================================================================ */
+.nav-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  z-index: 1000;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-bottom: 1px solid var(--glass-border);
+  background-color: rgba(6, 9, 20, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+
+.nav-header.scrolled {
+  background-color: rgba(6, 9, 20, 0.85);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border-bottom-color: rgba(139, 92, 246, 0.15);
+}
+
+.nav-container {
+  width: 100%;
+  max-width: var(--container-width);
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.nav-logo-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--gradient-gemini);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+.nav-logo-icon::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  background-color: var(--space-black);
+  border-radius: 50%;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gradient-gemini);
+  transition: var(--transition-smooth);
+  border-radius: 2px;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+  padding: 0.6rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: var(--transition-bounce);
+  backdrop-filter: blur(4px);
+}
+
+.nav-btn:hover {
+  border-color: transparent;
+  background: var(--gradient-gemini);
+  box-shadow: 0 0 20px hsla(var(--gemini-purple-hsl) / 0.5);
+  transform: translateY(-2px);
+}
+
+/* Hamburger mobile menu toggler */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.nav-toggle span {
+  width: 28px;
+  height: 3px;
+  background-color: var(--text-primary);
+  border-radius: 3px;
+  transition: var(--transition-fast);
+}
+
+/* ================================================================================
+  5. Layout Grid & Layout Containers
+================================================================================ */
+.main-wrapper {
+  padding-top: var(--header-height);
+  width: 100%;
+}
+
+.section-container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 8rem 2rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================================================================================
+  6. Hero Section (Space / Cosmic UI Highlight)
+================================================================================ */
+.hero-section {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4rem 2rem;
+}
+
+/* Huge glowing orb in background */
+.hero-cosmic-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, hsla(var(--gemini-purple-hsl) / 0.18) 0%, hsla(var(--gemini-blue-hsl) / 0.12) 40%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: blur(60px);
+  z-index: -1;
+  pointer-events: none;
+  animation: float 8s infinite alternate ease-in-out;
+}
+
+.hero-content {
+  max-width: 900px;
+  text-align: center;
+  z-index: 10;
+}
+
+.hero-tagline {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.95rem;
+  color: var(--gemini-blue);
+  text-shadow: 0 0 15px hsla(var(--gemini-blue-hsl) / 0.5);
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  animation: fade-in 1s ease-out;
+}
+
+.hero-title {
+  margin-bottom: 2rem;
+  line-height: 1.1;
+  animation: fade-in 1.2s ease-out;
+}
+
+.hero-subtitle {
+  max-width: 650px;
+  margin: 0 auto 3rem;
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  animation: fade-in 1.4s ease-out;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  animation: fade-in 1.6s ease-out;
+}
+
+/* ================================================================================
+  7. Buttons (Premium Glowing CTAs)
+================================================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-display);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: var(--transition-bounce);
+  text-decoration: none;
+  gap: 0.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-solid-gemini {
+  color: var(--text-primary);
+  background: var(--gradient-gemini);
+  border: none;
+  box-shadow: 0 5px 25px hsla(var(--gemini-purple-hsl) / 0.45);
+}
+
+.btn-solid-gemini::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--gemini-pink), var(--gemini-purple), var(--gemini-blue));
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.btn-solid-gemini:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 35px hsla(var(--gemini-purple-hsl) / 0.65);
+}
+
+.btn-solid-gemini:hover::before {
+  opacity: 1;
+}
+
+/* Inner text container of the button to stack above the hover overlay */
+.btn-text-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-glass {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.btn-glass:hover {
+  background-color: var(--glass-bg-hover);
+  border-color: var(--gemini-blue);
+  box-shadow: 0 0 25px hsla(var(--gemini-blue-hsl) / 0.35);
+  transform: translateY(-3px);
+}
+
+.btn-outline-glow {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1.5px solid transparent;
+  background-image: linear-gradient(var(--space-black), var(--space-black)), var(--gradient-gemini);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.btn-outline-glow:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px hsla(var(--gemini-purple-hsl) / 0.4);
+  background-image: linear-gradient(var(--deep-space), var(--deep-space)), var(--gradient-gemini);
+}
+
+/* ================================================================================
+  8. Glassmorphism Card System with Interactive Glows
+================================================================================ */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-lg);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Overlay gradient border effect */
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--border-radius-lg);
+  padding: 1px;
+  background: var(--gradient-card-border);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.5;
+  transition: var(--transition-smooth);
+}
+
+.glass-card:hover {
+  transform: translateY(-8px);
+  background: var(--glass-bg-hover);
+  box-shadow: var(--shadow-lg);
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+/* Specific Card Glow Classes */
+.card-glow-blue:hover {
+  box-shadow: 0 15px 40px -10px var(--glow-blue);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.card-glow-purple:hover {
+  box-shadow: 0 15px 40px -10px var(--glow-purple);
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+.card-glow-pink:hover {
+  box-shadow: 0 15px 40px -10px var(--glow-pink);
+  border-color: rgba(236, 72, 153, 0.4);
+}
+
+.card-glow-gemini:hover {
+  box-shadow: 
+    0 15px 40px -15px var(--glow-blue),
+    0 15px 40px -15px var(--glow-pink);
+}
+
+/* Shimmer Loading overlay or hover overlay */
+.shimmer-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  pointer-events: none;
+}
+
+.glass-card:hover .shimmer-overlay {
+  animation: shimmer 1.8s infinite linear;
+}
+
+.card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--border-radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.75rem;
+  color: var(--gemini-purple);
+  transition: var(--transition-smooth);
+}
+
+.glass-card:hover .card-icon {
+  background: var(--gradient-gemini);
+  color: var(--text-primary);
+  box-shadow: 0 5px 15px hsla(var(--gemini-purple-hsl) / 0.4);
+  transform: scale(1.1) rotate(5deg);
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.card-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ================================================================================
+  9. Timeline Section (Staggered Google I/O Schedule alignment)
+================================================================================ */
+.timeline-container {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+/* The vertical centerline */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, 
+    var(--gemini-blue) 0%, 
+    var(--gemini-purple) 50%, 
+    var(--gemini-pink) 100%
+  );
+  transform: translateX(-50%);
+  border-radius: 2px;
+  opacity: 0.6;
+}
+
+.timeline-item {
+  position: relative;
+  width: 100%;
+  margin-bottom: 4rem;
+  display: flex;
+  justify-content: flex-start; /* default for left-align items */
+}
+
+/* Stagger right alignment */
+.timeline-item:nth-child(even) {
+  justify-content: flex-end;
+}
+
+.timeline-content {
+  position: relative;
+  width: 45%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-smooth);
+  z-index: 10;
+}
+
+.timeline-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--border-radius-lg);
+  padding: 1px;
+  background: var(--gradient-card-border);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.timeline-content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(139, 92, 246, 0.25);
+  border-color: rgba(139, 92, 246, 0.35);
+  background-color: var(--glass-bg-hover);
+}
+
+/* Triangle arrows pointing to center line */
+.timeline-content::after {
+  content: '';
+  position: absolute;
+  top: 25px;
+  width: 12px;
+  height: 12px;
+  background: rgba(10, 14, 26, 0.45);
+  border-bottom: 1px solid var(--glass-border);
+  border-left: 1px solid var(--glass-border);
+  transform: rotate(-45deg);
+  z-index: 5;
+}
+
+.timeline-item:nth-child(odd) .timeline-content::after {
+  right: -7px;
+  transform: rotate(135deg);
+  border-bottom: 1px solid var(--glass-border);
+  border-left: 1px solid var(--glass-border);
+}
+
+.timeline-item:nth-child(even) .timeline-content::after {
+  left: -7px;
+  transform: rotate(-45deg);
+  border-bottom: 1px solid var(--glass-border);
+  border-left: 1px solid var(--glass-border);
+}
+
+/* Timeline central nodes */
+.timeline-point {
+  position: absolute;
+  left: 50%;
+  top: 25px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--space-black);
+  border: 4px solid var(--gemini-purple);
+  transform: translate(-50%, 0);
+  z-index: 100;
+  box-shadow: 0 0 10px var(--glow-purple);
+  transition: var(--transition-bounce);
+}
+
+.timeline-item:hover .timeline-point {
+  background: var(--gradient-gemini);
+  transform: translate(-50%, 0) scale(1.35);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+  border-color: #fff;
+}
+
+.timeline-time {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--gemini-blue);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.timeline-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* Timeline pill badges for category tags */
+.timeline-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 50px;
+  margin-top: 1rem;
+  background: rgba(139, 92, 246, 0.15);
+  color: #c084fc;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+/* ================================================================================
+  10. Badges / Pill Tags
+================================================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 50px;
+  gap: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.badge-gemini {
+  background: rgba(139, 92, 246, 0.12);
+  color: #d8b4fe;
+  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.1) inset;
+}
+
+.badge-blue {
+  background: rgba(59, 130, 246, 0.12);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.badge-pink {
+  background: rgba(236, 72, 153, 0.12);
+  color: #fbcfe8;
+  border-color: rgba(236, 72, 153, 0.3);
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  display: inline-block;
+}
+
+.badge-dot.pulse {
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+/* ================================================================================
+  11. Interactive Forms / Search / Newsletter Inputs
+================================================================================ */
+.input-glow-wrapper {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  border-radius: var(--border-radius-md);
+  padding: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: var(--transition-smooth);
+}
+
+.input-glow-wrapper:focus-within {
+  background: var(--gradient-gemini);
+  box-shadow: 0 0 20px hsla(var(--gemini-blue-hsl) / 0.35);
+}
+
+.input-glow {
+  flex: 1;
+  background: var(--cosmic-void);
+  border: none;
+  outline: none;
+  padding: 1rem 1.5rem;
+  border-radius: calc(var(--border-radius-md) - 1px);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.input-glow::placeholder {
+  color: var(--text-muted);
+}
+
+.input-glow-btn {
+  background: var(--gradient-gemini);
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 600;
+  padding: 0 1.5rem;
+  border-top-right-radius: calc(var(--border-radius-md) - 1px);
+  border-bottom-right-radius: calc(var(--border-radius-md) - 1px);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.input-glow-btn:hover {
+  filter: brightness(1.15);
+}
+
+/* ================================================================================
+  12. Custom Animations & Keyframes
+================================================================================ */
+/* Float animation for decorative items and hero */
+.anim-float {
+  animation: float 6s infinite alternate ease-in-out;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(1deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+}
+
+/* Shimmer gradient animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Pulse Glow (opacity + box-shadow/glow pulsing) */
+.anim-pulse-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+@keyframes pulse-glow {
+  0% {
+    opacity: 0.8;
+    box-shadow: 0 0 10px hsla(var(--gemini-purple-hsl) / 0.4);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 25px hsla(var(--gemini-purple-hsl) / 0.8), 0 0 40px hsla(var(--gemini-blue-hsl) / 0.4);
+  }
+  100% {
+    opacity: 0.8;
+    box-shadow: 0 0 10px hsla(var(--gemini-purple-hsl) / 0.4);
+  }
+}
+
+/* Cosmic Drift for atmospheric background blobs */
+@keyframes cosmic-drift {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(40px, -60px) scale(1.15);
+  }
+  100% {
+    transform: translate(-30px, 30px) scale(0.9);
+  }
+}
+
+/* Spin Slow for background shapes */
+.anim-spin-slow {
+  animation: spin-slow 40s infinite linear;
+}
+
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Entrance Animations */
+.anim-fade-in {
+  animation: fade-in 1s forwards ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Delayed reveals for stagger load */
+.anim-delay-100 { animation-delay: 100ms; }
+.anim-delay-200 { animation-delay: 200ms; }
+.anim-delay-300 { animation-delay: 300ms; }
+.anim-delay-400 { animation-delay: 400ms; }
+.anim-delay-500 { animation-delay: 500ms; }
+
+/* ================================================================================
+  13. Responsive Utilities & Media Queries
+================================================================================ */
+
+/* Laptop & Large Screens (max-width: 1200px) */
+@media (max-width: 1200px) {
+  :root {
+    --container-width: 960px;
+  }
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* Tablets / IPads (max-width: 992px) */
+@media (max-width: 992px) {
+  :root {
+    --container-width: 720px;
+  }
+  
+  .section-container {
+    padding: 6rem 1.5rem;
+  }
+  
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  /* Timeline Responsive Stack (Shift centerline to left) */
+  .timeline-line {
+    left: 20px;
+  }
+  
+  .timeline-item {
+    justify-content: flex-start !important;
+    margin-bottom: 3rem;
+  }
+  
+  .timeline-content {
+    width: calc(100% - 50px);
+    margin-left: 50px;
+  }
+  
+  .timeline-content::after {
+    left: -7px !important;
+    right: auto !important;
+    transform: rotate(-45deg) !important;
+  }
+  
+  .timeline-point {
+    left: 20px !important;
+    transform: translate(-50%, 0) !important;
+  }
+  
+  .timeline-item:hover .timeline-point {
+    transform: translate(-50%, 0) scale(1.35) !important;
+  }
+}
+
+/* Mobile Devices (max-width: 768px) */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 70px;
+  }
+  
+  .section-container {
+    padding: 4rem 1rem;
+  }
+  
+  .hero-section {
+    min-height: auto;
+    padding: 6rem 1rem;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    gap: 1rem;
+  }
+  
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  /* Hamburger Navigation Interaction styling template */
+  .nav-toggle {
+    display: flex;
+  }
+  
+  .nav-links {
+    position: fixed;
+    top: var(--header-height);
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - var(--header-height));
+    background-color: rgba(6, 9, 20, 0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.5rem;
+    transition: var(--transition-smooth);
+    z-index: 999;
+  }
+  
+  .nav-links.active {
+    left: 0;
+  }
+  
+  .grid-3, .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .glass-card {
+    padding: 1.75rem;
+  }
+}
+
+/* Landscape / Small phones (max-width: 480px) */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+  
+  h2 {
+    font-size: 1.85rem;
+  }
+  
+  .timeline-content {
+    padding: 1.5rem;
+  }
+}
